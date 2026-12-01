@@ -105,14 +105,23 @@
     clearTimeout(flashTimer);
     const f=state?.flash;
     const now=Date.now()+timeOffset;
+    const hide=()=>{
+      $('feedback').setAttribute('visibility','hidden');
+      $('passFeedback').setAttribute('visibility','hidden');
+    };
+    hide();
     if (f && f.until>now) {
-      $('feedback').setAttribute('visibility','visible');
-      const yes=f.kind==='ok';
-      $('feedbackBg').setAttribute('fill',yes?'#12865e':'#bf3e52');
-      $('feedbackIcon').textContent=yes?'✓':'✕';
-      $('feedbackWord').textContent=yes?'¡CORRECTO!':'¡INCORRECTO!';
-      flashTimer=setTimeout(()=>$('feedback').setAttribute('visibility','hidden'),Math.max(0,f.until-now));
-    } else $('feedback').setAttribute('visibility','hidden');
+      if (f.kind==='passed') {
+        $('passFeedback').setAttribute('visibility','visible');
+      } else {
+        $('feedback').setAttribute('visibility','visible');
+        const yes=f.kind==='ok';
+        $('feedbackBg').setAttribute('fill',yes?'#12865e':'#bf3e52');
+        $('feedbackIcon').textContent=yes?'✓':'✕';
+        $('feedbackWord').textContent=yes?'¡CORRECTO!':'¡INCORRECTO!';
+      }
+      flashTimer=setTimeout(hide,Math.max(0,f.until-now));
+    }
   }
   function renderSummary(items) {
     const grid = $('summaryGrid');

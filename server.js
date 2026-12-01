@@ -237,7 +237,7 @@ function apply(room,action,data){
     case 'mark': {
       if(room.phase!=='running' || !['ok','bad','passed'].includes(data.value)) throw Error('Primero inicia el cronómetro');
       room.answers[room.index]=data.value;
-      room.flash = data.value!=='passed' ? {kind:data.value, until:Date.now()+FLASH_MS} : null;
+      room.flash = {kind:data.value, until:Date.now()+(data.value==='passed'?1500:FLASH_MS)};
       room.showHint=false;
       room.showPublicAnswer=false;
       if(stats(room).pending===0){
@@ -331,7 +331,7 @@ const server=http.createServer(async(req,res)=>{
       return json(res,200,{ok:true,question:result,total:listBank().total});
     }catch(err){return fail(res,err.status||400,err.message||'No se pudo guardar');}
   }
-  if(req.method==='GET'&&pathname==='/salud') return json(res,200,{ok:true,service:'pasapalabra-online'});
+  if(req.method==='GET'&&pathname==='/salud') return json(res,200,{ok:true,service:'pasapalabra-online',effectVersion:'amarillo-v2'});
   if(req.method==='POST'&&pathname==='/api/rooms'){
     if(rooms.size>=300) return fail(res,503,'Se alcanzó el límite de salas activas');
     const room=makeRoom();

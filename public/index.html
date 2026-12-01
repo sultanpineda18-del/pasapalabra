@@ -62,6 +62,19 @@
               <text x="320" y="341" class="feedback-symbol" text-anchor="middle" id="feedbackIcon">✓</text>
               <text x="320" y="396" class="feedback-word" text-anchor="middle" id="feedbackWord">¡CORRECTO!</text>
             </g>
+            <g id="passFeedback" visibility="hidden" pointer-events="none" role="status" aria-label="Pasapalabra">
+              <circle cx="320" cy="320" r="193" fill="#092541" stroke="#2d6085" stroke-width="3"/>
+              <g transform="rotate(-5 320 320)">
+                <rect x="158" y="282" width="324" height="76" rx="15" fill="#ffc529" opacity=".26" stroke="#ffc529" stroke-width="9"/>
+                <rect x="158" y="282" width="324" height="76" rx="15" fill="#ffd13d" stroke="#ffe78a" stroke-width="2"/>
+                <text x="320" y="333" text-anchor="middle" fill="#172239" font-size="37" font-weight="950" letter-spacing="-0.6">Pasapalabra</text>
+                <g fill="none" stroke="#ffd13d" stroke-width="7" stroke-linecap="round">
+                  <path d="M437 267 L430 252"/>
+                  <path d="M455 263 L459 245"/>
+                  <path d="M472 274 L487 261"/>
+                </g>
+              </g>
+            </g>
           </svg>
           <div class="finale-overlay hidden" id="finaleOverlay" aria-live="polite">
             <div class="finale-card">
@@ -122,6 +135,6 @@
   </main>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 </div>
-<script src="/app.js" defer></script>
+<script src="/app.js?v=pasapalabra-amarillo-v2" defer></script>
 </body>
 </html>
